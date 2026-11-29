@@ -1,5 +1,17 @@
 # Changelog
 
+## AdBlock_lok.20261129 — 2026-11-29
+
+### Added
+- 根据 2026-11-25 EasyList China 审查，正式纳入 64 条新增无条件 `||domain^` 域名规则，转换为 `DOMAIN-SUFFIX,REJECT`。本期来源 commit：`62bcd76b6e30c47af4dec62d97c6569350be5618`；相较基线 `297ba1e483a2d1162f403fd72ac0deacf35daeca` 新增 64、撤回 310。
+- 对候选清单与固定来源差集逐条比对，64 条完全一致且无重复；EasyList 交叉命中 0、本地 REJECT 覆盖 0、AWAvenue 覆盖 0、DIRECT guard 冲突 0、上游例外冲突 0；310 条上游撤回均未在本地静态 REJECT 中继续拦截。
+- 保留 `docs/reviews/2026-11-25.{md,json}` 和 `rules/candidates/2026-11-25.list` 作为来源与审核证据；审查文件原始状态不改写，本发布决定记录于本日志。
+
+### Preserved and risks
+- 原 DIRECT guards、AWAvenue RULE-SET、URL Rewrite、MITM hostname、Cleaner 与 iOS 捷径均不修改；固定订阅入口与本期日期归档逐字节一致。
+- **未进行 iPhone/Shadowrocket 实机或 App 回归测试。** 社区来源收录和规则层冲突检查不能证明每个域名仅用于广告，也不保证零误杀；如出现 App 启动、登录或业务页面异常，按 `docs/MAINTENANCE.md` 回滚。
+- 本次依用户 2026-11-29 明确要求发布；稳定版新增规则总数由 153 增至 217。
+
 ## AdBlock_lok.20261119 — 2026-11-19
 
 ### Added
