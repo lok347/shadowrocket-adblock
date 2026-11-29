@@ -2,11 +2,11 @@
 
 Lok 自用的 Shadowrocket 去广告规则维护仓库。
 
-当前稳定版本：**AdBlock_lok.20261119**
+当前稳定版本：**AdBlock_lok.20261129**
 
 当前 upstream 基线：**GY AdBlock v6.2**
 
-2026-11-19 稳定版发布：合并 11 月 11 日及 18 日的候选增量，共新增 153 条 EasyList China 无条件域名 REJECT（含上周全部 86 条）。独立核对固定上游来源差集、重复、DIRECT guard、静态 REJECT、AWAvenue 覆盖及来源例外，未发现冲突。原 Rewrite、MITM、Cleaner 与 iOS 捷径保持不变。**未执行 iPhone/Shadowrocket 实机回归，仍有误杀风险。** 见 `docs/reviews/2026-11-18.md` 与 `CHANGELOG.md`。
+2026-11-29 稳定版发布：采用 2026-11-25 审查结果，新增 64 条 EasyList China 无条件域名 REJECT。逐条复核来源差集、去重、EasyList 交叉命中、DIRECT guard、静态 REJECT、AWAvenue 覆盖及上游例外；64 条与来源差集完全一致，未发现冲突。上游同期撤回 310 条，均未在本地静态 REJECT 中继续拦截。原 Rewrite、MITM、Cleaner 与 iOS 捷径保持不变。**未执行 iPhone/Shadowrocket 实机回归，仍有误杀风险。** 见 `docs/reviews/2026-11-25.md` 与 `CHANGELOG.md`。
 
 ## 来源与维护关系
 
@@ -21,7 +21,7 @@ Lok 自用的 Shadowrocket 去广告规则维护仓库。
 
 本期日期文件：
 
-https://raw.githubusercontent.com/lok347/shadowrocket-adblock/main/Shadowrocket-AdBlock-lok.20261119.sgmodule
+https://raw.githubusercontent.com/lok347/shadowrocket-adblock/main/Shadowrocket-AdBlock-lok.20261129.sgmodule
 
 固定订阅入口（每次与最新日期文件同步）：
 
@@ -110,7 +110,7 @@ shadowrocket://install?module=https%3A%2F%2Fraw.githubusercontent.com%2Flok347%2
 
 ## 文件
 
-- `Shadowrocket-AdBlock-lok.20261119.sgmodule`：本期稳定模块，日期格式 `YYYYMMDD`
+- `Shadowrocket-AdBlock-lok.20261129.sgmodule`：本期稳定模块，日期格式 `YYYYMMDD`
 - `Shadowrocket-AdBlock.sgmodule`：固定订阅入口，与最新日期文件内容一致
 - `scripts/adblock-clean.js`：响应清理脚本
 - `CHANGELOG.md`：本仓库变更记录
