@@ -1,5 +1,12 @@
 # Changelog
 
+## AdBlock_lok.20261202 — 2026-12-02
+
+- 经用户明确授权，发布 EasyList China 新增 74 条无条件域名规则；固定来源 9125f8d3061f5bc19cb27798874a0ae3a5893633，基线 62bcd76b6e30c47af4dec62d97c6569350be5618。上游撤回 0 条，格式、去重、DIRECT guard、静态 REJECT、AWAvenue 与源例外核验通过。
+- AWAvenue 同期删除 1 条规则，未发现仍被本地静态 REJECT 覆盖的撤回项。固定入口与日期归档一致，原 Rewrite、MITM、Cleaner 与捷径保持不变。
+- 证据见 `docs/reviews/2026-12-02.{md,json}` 及 `rules/candidates/2026-12-02.list`。
+- 未执行 CI 或 iPhone/Shadowrocket 实机回归；本次只发布 EasyList China 域名增量，未完整审查 GY Gist / AdGuard。出现异常可回滚至 20261129。
+
 ## AdBlock_lok.20261129 — 2026-11-29
 
 ### Added
