@@ -1,5 +1,5 @@
-#!name=AdBlock_lok.20261202
-#!desc=Layered blocking: DIRECT guards -> AWAvenue RULE-SET -> static fallback -> precise rewrites -> allowlisted cleaning. +74 reviewed domain rules (2026-12-02); untested on iOS.
+#!name=AdBlock_lok.20261211
+#!desc=Layered blocking: DIRECT guards -> AWAvenue RULE-SET -> static fallback -> precise rewrites -> allowlisted cleaning. +76 reviewed domain rules (2026-12-09); untested on iOS.
 #!author=Y123456-hzy (upstream); lok347 (maintenance)
 #!homepage=https://github.com/lok347/shadowrocket-adblock
 #!system=ios
@@ -906,6 +906,86 @@ DOMAIN-SUFFIX,ygcmsecmzzhaup.com,REJECT
 DOMAIN-SUFFIX,ykevhhz9x.com,REJECT
 DOMAIN-SUFFIX,yxgpywaskxbogz.com,REJECT
 DOMAIN-SUFFIX,zh8h597h9.com,REJECT
+
+# --- Reviewed source domain additions: AdBlock_lok.20261211 / 2026-12-09 review. ---
+# Source: EasyList China / The EasyList authors; GPL-3.0-or-later.
+# Evidence: docs/reviews/2026-12-09.json and rules/candidates/2026-12-09.list.
+DOMAIN-SUFFIX,08heb61d3.com,REJECT
+DOMAIN-SUFFIX,0nbwsbpng.com,REJECT
+DOMAIN-SUFFIX,1phnr4w78.com,REJECT
+DOMAIN-SUFFIX,1v8s1md377.com,REJECT
+DOMAIN-SUFFIX,1x15x8gcn.com,REJECT
+DOMAIN-SUFFIX,28bwhny67o.com,REJECT
+DOMAIN-SUFFIX,3fqhf6ti2.com,REJECT
+DOMAIN-SUFFIX,3n8jw0lox.com,REJECT
+DOMAIN-SUFFIX,41y6xq3e4i.com,REJECT
+DOMAIN-SUFFIX,45myi5mxf.com,REJECT
+DOMAIN-SUFFIX,4z6d2u4uu.com,REJECT
+DOMAIN-SUFFIX,610ci4yu5.com,REJECT
+DOMAIN-SUFFIX,67pu1g7bix.com,REJECT
+DOMAIN-SUFFIX,6oyp8fdhex.com,REJECT
+DOMAIN-SUFFIX,6xegvp2jai.com,REJECT
+DOMAIN-SUFFIX,7p03iazo3n.com,REJECT
+DOMAIN-SUFFIX,7v53dxikm.com,REJECT
+DOMAIN-SUFFIX,99mh2epeb.com,REJECT
+DOMAIN-SUFFIX,9f0v3lpzag.com,REJECT
+DOMAIN-SUFFIX,aar2axdd3.com,REJECT
+DOMAIN-SUFFIX,apbt38tex.com,REJECT
+DOMAIN-SUFFIX,atuxgizstgpwkl.com,REJECT
+DOMAIN-SUFFIX,b80seixz08.com,REJECT
+DOMAIN-SUFFIX,bimbahnsgd.icu,REJECT
+DOMAIN-SUFFIX,cpsfouymcpbmur.com,REJECT
+DOMAIN-SUFFIX,djtrwjhlz.com,REJECT
+DOMAIN-SUFFIX,dofmwousyu.icu,REJECT
+DOMAIN-SUFFIX,durh8bqy5e.com,REJECT
+DOMAIN-SUFFIX,eknpl8bhz.com,REJECT
+DOMAIN-SUFFIX,elbbpqdwh2.com,REJECT
+DOMAIN-SUFFIX,evpp1ve9p.com,REJECT
+DOMAIN-SUFFIX,fu9v9kac4f.com,REJECT
+DOMAIN-SUFFIX,g5by4yd5y.com,REJECT
+DOMAIN-SUFFIX,g94qqcmsqw.com,REJECT
+DOMAIN-SUFFIX,gp3p62y644.com,REJECT
+DOMAIN-SUFFIX,gv0c5bmz8u.com,REJECT
+DOMAIN-SUFFIX,hw8jjyemv9.com,REJECT
+DOMAIN-SUFFIX,igidx20u6.com,REJECT
+DOMAIN-SUFFIX,jixgylusaz.icu,REJECT
+DOMAIN-SUFFIX,loqeuzassx.icu,REJECT
+DOMAIN-SUFFIX,lt51ysm6y7.com,REJECT
+DOMAIN-SUFFIX,lxrc3jul4.com,REJECT
+DOMAIN-SUFFIX,mhw00qjpn.com,REJECT
+DOMAIN-SUFFIX,mi2zs39i1.com,REJECT
+DOMAIN-SUFFIX,o1k24yedr3.com,REJECT
+DOMAIN-SUFFIX,of224usrpq.com,REJECT
+DOMAIN-SUFFIX,p6kw8oizo.com,REJECT
+DOMAIN-SUFFIX,pn42gxzur.com,REJECT
+DOMAIN-SUFFIX,qfc8iw6zn.com,REJECT
+DOMAIN-SUFFIX,rgwh5935ta.com,REJECT
+DOMAIN-SUFFIX,riilowasuc.icu,REJECT
+DOMAIN-SUFFIX,rwh65noknu.com,REJECT
+DOMAIN-SUFFIX,sbjwi560s.com,REJECT
+DOMAIN-SUFFIX,slprwfs5k.com,REJECT
+DOMAIN-SUFFIX,specific34.com,REJECT
+DOMAIN-SUFFIX,sticking09.com,REJECT
+DOMAIN-SUFFIX,t2at47l6r.com,REJECT
+DOMAIN-SUFFIX,t2yaew3kt1.com,REJECT
+DOMAIN-SUFFIX,t77uhajw5f.com,REJECT
+DOMAIN-SUFFIX,textbook98.com,REJECT
+DOMAIN-SUFFIX,tibjkdhsma.icu,REJECT
+DOMAIN-SUFFIX,traveling76.com,REJECT
+DOMAIN-SUFFIX,trouble54.com,REJECT
+DOMAIN-SUFFIX,udyfuqdqndbwef.com,REJECT
+DOMAIN-SUFFIX,usv1go6q0.com,REJECT
+DOMAIN-SUFFIX,v4hxv1tw0.com,REJECT
+DOMAIN-SUFFIX,v533u5akce.com,REJECT
+DOMAIN-SUFFIX,volleyball32.com,REJECT
+DOMAIN-SUFFIX,w4p6yyta9s.com,REJECT
+DOMAIN-SUFFIX,wackighuqaposf.com,REJECT
+DOMAIN-SUFFIX,wondering12.com,REJECT
+DOMAIN-SUFFIX,wsbjknoa.com,REJECT
+DOMAIN-SUFFIX,wzwkckcqfmpmil.com,REJECT
+DOMAIN-SUFFIX,x5tvs1t32.com,REJECT
+DOMAIN-SUFFIX,xp1k3ntqj.com,REJECT
+DOMAIN-SUFFIX,ywasssvozjbewl.com,REJECT
 
 [URL Rewrite]
 # Pangolin: block ad/config/material fetches, not telemetry batches.

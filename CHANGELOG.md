@@ -1,5 +1,11 @@
 # Changelog
 
+## AdBlock_lok.20261211 — 2026-12-11
+
+- 经用户授权补发 12 月 9 日周度审查：新增 76 条 EasyList China 无条件域名 REJECT，来源差集完全一致；格式、重复、DIRECT、本地 REJECT、AWAvenue、源例外冲突均为 0；撤回 0 条。来源固定 commit `59b2f6605be784ac1bab81dbcce9ae2994ac1f85`。
+- 固定入口和日期归档一致；原 Rewrite、MITM、Cleaner、捷径不变。证据：`docs/reviews/2026-12-09.{md,json}` 与 `rules/candidates/2026-12-09.list`。
+- 未执行 CI 或 iOS 实机回归，未完整审查 GY Gist / AdGuard。异常可回滚到 20261202。
+
 ## AdBlock_lok.20261202 — 2026-12-02
 
 - 经用户明确授权，发布 EasyList China 新增 74 条无条件域名规则；固定来源 9125f8d3061f5bc19cb27798874a0ae3a5893633，基线 62bcd76b6e30c47af4dec62d97c6569350be5618。上游撤回 0 条，格式、去重、DIRECT guard、静态 REJECT、AWAvenue 与源例外核验通过。
