@@ -80,7 +80,7 @@ def prepare(root, day, record, rules, report):
         raise RuntimeError("README version mismatch")
     rd = rd.replace("AdBlock_lok." + prev + "**", "AdBlock_lok." + version + "**", 1)
     rd = rd.replace("Shadowrocket-AdBlock-lok." + prev + ".sgmodule", archive.name)
-    note = f"{day} 稳定版发布：新增 {len(candidates)} 条 EasyList China 无条件域名 REJECT，自动静态检查通过；未进行 iOS 真机回归。见 \`docs/reviews/{day}.json\` 与 \`CHANGELOG.md\`。"
+    note = f"{day} 稳定版发布：新增 {len(candidates)} 条 EasyList China 无条件域名 REJECT，自动静态检查通过；未进行 iOS 真机回归。见 `docs/reviews/{day}.json` 与 `CHANGELOG.md`。"
     rd, n = re.subn(r"(?m)^\d{4}-\d{2}-\d{2} 稳定版发布：.*$", lambda _: note, rd, count=1)
     if n != 1:
         raise RuntimeError("README release summary missing")
