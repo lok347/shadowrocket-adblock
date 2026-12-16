@@ -1,4 +1,4 @@
-name: Weekly AdBlock review and guarded release
+name: Weekly AdBlock review (candidate-only)
 
 on:
   schedule:
@@ -7,12 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Analyze only; do not publish a stable release'
+        description: 'Analyze only; do not create a branch or PR'
         type: boolean
         default: true
-  push:
-    branches: [main]
-    paths: ['.github/workflows/adblock-review.yml']
   pull_request:
     paths:
       - '.github/workflows/adblock-review.yml'
@@ -53,16 +50,16 @@ jobs:
             exit 1
           fi
 
-  release:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+  review:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    timeout-minutes: 20
+      pull-requests: write
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: main
           persist-credentials: true
       - name: Baseline tests
         run: |
@@ -84,41 +81,42 @@ jobs:
             echo "dry_run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping off-cycle execution ($DATE)" >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipping off-cycle Wednesday ($DATE)" >> "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Review pinned sources and prepare guarded release
+      - name: Verify upstream and generate report
         if: steps.gate.outputs.run == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           REVIEW_DATE: ${{ steps.gate.outputs.date }}
           DRY_RUN: ${{ steps.gate.outputs.dry_run }}
         run: |
-          set -eu
           if [ "$DRY_RUN" = "true" ]; then
-            python3 scripts/weekly_release.py --date "$REVIEW_DATE" --dry-run
+            python3 scripts/biweekly_review.py scan --date "$REVIEW_DATE" --dry-run
           else
-            python3 scripts/weekly_release.py --date "$REVIEW_DATE"
+            python3 scripts/biweekly_review.py scan --date "$REVIEW_DATE"
           fi
-      - name: Verify and atomically publish stable release
+      - name: Create candidate-only Draft PR
         if: steps.gate.outputs.run == 'true' && steps.gate.outputs.dry_run == 'false'
         env:
+          GH_TOKEN: ${{ github.token }}
           REVIEW_DATE: ${{ steps.gate.outputs.date }}
         run: |
           set -eu
-          if git diff --quiet -- Shadowrocket-AdBlock.sgmodule; then
-            echo 'No stable update required.' >> "$GITHUB_STEP_SUMMARY"
+          BRANCH="automation/adblock-review-$REVIEW_DATE"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "Existing review branch $BRANCH; stopping to avoid overwriting it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          python3 -m unittest discover -s tests -v
-          python3 scripts/biweekly_review.py validate
-          VERSION="$(printf '%s' "$REVIEW_DATE" | tr -d '-')"
-          git add -- Shadowrocket-AdBlock.sgmodule "Shadowrocket-AdBlock-lok.$VERSION.sgmodule" README.md CHANGELOG.md "docs/reviews/$REVIEW_DATE.json" "docs/reviews/$REVIEW_DATE.md" "rules/candidates/$REVIEW_DATE.list"
-          git diff --cached --check
+          git switch -c "$BRANCH"
+          git add -- "docs/reviews/$REVIEW_DATE.md" "docs/reviews/$REVIEW_DATE.json" "rules/candidates/$REVIEW_DATE.list"
+          if git diff --cached --quiet; then
+            echo "No changes to commit" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "release: AdBlock_lok.$VERSION (guarded weekly update)"
-          SHA="$(git rev-parse HEAD)"
-          git push origin HEAD:refs/heads/main
-          REMOTE="$(git ls-remote origin refs/heads/main | cut -f1)"
-          test "$SHA" = "$REMOTE"
-          echo "Published AdBlock_lok.$VERSION: $SHA (static checks only; no iOS device test)" >> "$GITHUB_STEP_SUMMARY"
+          git commit -m "docs: review upstream ad domains for $REVIEW_DATE"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          gh pr create --draft --base main --head "$BRANCH" \
+            --title "review: AdBlock upstream candidates $REVIEW_DATE" \
+            --body "Automated source-domain review ONLY. No stable module, iOS shortcut, Rewrite, MITM or response Cleaner changes. All candidates are unverified and require owner approval before release. See docs/reviews/$REVIEW_DATE.md and .json."
