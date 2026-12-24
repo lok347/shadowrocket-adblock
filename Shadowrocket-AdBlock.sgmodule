@@ -1,5 +1,5 @@
-#!name=AdBlock_lok.20261216
-#!desc=Layered blocking; +50 statically reviewed domains (2026-12-16); no iOS device test.
+#!name=AdBlock_lok.20261224
+#!desc=Layered blocking; +60 statically reviewed domains (2026-12-24); no iOS device test.
 #!author=Y123456-hzy (upstream); lok347 (maintenance)
 #!homepage=https://github.com/lok347/shadowrocket-adblock
 #!system=ios
@@ -1041,6 +1041,71 @@ DOMAIN-SUFFIX,xunlaot.com,REJECT
 DOMAIN-SUFFIX,xxrcueex1.com,REJECT
 DOMAIN-SUFFIX,ycrzo5n1vj.com,REJECT
 DOMAIN-SUFFIX,zotdqyanon.icu,REJECT
+
+# --- Weekly reviewed source domain additions: 2026-12-24 ---
+# Source: EasyList China / The EasyList authors; GPL-3.0-or-later.
+# License: https://easylist.to/pages/licence.html
+# Evidence: docs/reviews/2026-12-24.json; candidate review 2026-12-23; commit 7674bff9407c6e8fbb99ec6328fc3c69bda88bdc
+DOMAIN-SUFFIX,0tzyd4dq8c.com,REJECT
+DOMAIN-SUFFIX,13ymospvsp.com,REJECT
+DOMAIN-SUFFIX,2s834jr0a.com,REJECT
+DOMAIN-SUFFIX,5ez1vpzobv.com,REJECT
+DOMAIN-SUFFIX,78lrsb2ldo.com,REJECT
+DOMAIN-SUFFIX,7ndwfkyel.com,REJECT
+DOMAIN-SUFFIX,8ftw3tdxgs.com,REJECT
+DOMAIN-SUFFIX,9ckex7lxg.com,REJECT
+DOMAIN-SUFFIX,9hjs6w68y.com,REJECT
+DOMAIN-SUFFIX,aop0xe8jy.com,REJECT
+DOMAIN-SUFFIX,aqcgskboy0.com,REJECT
+DOMAIN-SUFFIX,atpobfe1y.com,REJECT
+DOMAIN-SUFFIX,blossomfx.cn,REJECT
+DOMAIN-SUFFIX,bpk4w2ulox.com,REJECT
+DOMAIN-SUFFIX,cqdkxp5fh.com,REJECT
+DOMAIN-SUFFIX,cwi7dgpfj.com,REJECT
+DOMAIN-SUFFIX,dofmamonyj.icu,REJECT
+DOMAIN-SUFFIX,dsaki8cere.com,REJECT
+DOMAIN-SUFFIX,edyt1mcjm4.com,REJECT
+DOMAIN-SUFFIX,hr9ybtxgwv.com,REJECT
+DOMAIN-SUFFIX,if5m4go0d1.com,REJECT
+DOMAIN-SUFFIX,interesting44.com,REJECT
+DOMAIN-SUFFIX,isrh8hj675.com,REJECT
+DOMAIN-SUFFIX,jmg2fg667l.com,REJECT
+DOMAIN-SUFFIX,joxgcqnnao.icu,REJECT
+DOMAIN-SUFFIX,k086c240xe.com,REJECT
+DOMAIN-SUFFIX,kwyw3fg6o.com,REJECT
+DOMAIN-SUFFIX,literate35.com,REJECT
+DOMAIN-SUFFIX,loqeyxunsf.icu,REJECT
+DOMAIN-SUFFIX,minimum75.com,REJECT
+DOMAIN-SUFFIX,mjcnps2nd.com,REJECT
+DOMAIN-SUFFIX,monument33.com,REJECT
+DOMAIN-SUFFIX,muagcoqppa.com,REJECT
+DOMAIN-SUFFIX,nauseated06.com,REJECT
+DOMAIN-SUFFIX,newspaper65.com,REJECT
+DOMAIN-SUFFIX,normally97.com,REJECT
+DOMAIN-SUFFIX,o4sfphas9l.com,REJECT
+DOMAIN-SUFFIX,overnight22.com,REJECT
+DOMAIN-SUFFIX,pdzbn1oe3.com,REJECT
+DOMAIN-SUFFIX,qhdjhsc.com,REJECT
+DOMAIN-SUFFIX,qrh7yf3hj.com,REJECT
+DOMAIN-SUFFIX,rt6zaunou7.com,REJECT
+DOMAIN-SUFFIX,rxdvrdd7t.com,REJECT
+DOMAIN-SUFFIX,rz1q6whab.com,REJECT
+DOMAIN-SUFFIX,t3ibsq49vk.com,REJECT
+DOMAIN-SUFFIX,tobjobbnmi.icu,REJECT
+DOMAIN-SUFFIX,tskmnawb.com,REJECT
+DOMAIN-SUFFIX,ttqvocud.com,REJECT
+DOMAIN-SUFFIX,u4y8boveo.com,REJECT
+DOMAIN-SUFFIX,uzyywphj4.com,REJECT
+DOMAIN-SUFFIX,v4xu4huain.com,REJECT
+DOMAIN-SUFFIX,v7d73e21yj.com,REJECT
+DOMAIN-SUFFIX,vcbqs4tmw.com,REJECT
+DOMAIN-SUFFIX,w9ogmsbey.com,REJECT
+DOMAIN-SUFFIX,wuq8jsvy8u.com,REJECT
+DOMAIN-SUFFIX,xe9plzebu.com,REJECT
+DOMAIN-SUFFIX,xvu7964gzo.com,REJECT
+DOMAIN-SUFFIX,ye4h1o2mg.com,REJECT
+DOMAIN-SUFFIX,z49u4h2o5.com,REJECT
+DOMAIN-SUFFIX,zmvntjml7.com,REJECT
 
 [URL Rewrite]
 # Pangolin: block ad/config/material fetches, not telemetry batches.
