@@ -1,5 +1,11 @@
 # Changelog
 
+## AdBlock_lok.20261224 — 2026-12-24
+
+- 2026-12-24 稳定版发布：复核 12 月 23 日候选，新增 60 条 EasyList China 无条件域名 REJECT，静态检查通过；未进行 iOS 真机回归。见 `docs/reviews/2026-12-24.json` 与 `CHANGELOG.md`。
+- 12 月 23 日固定候选来源差集、清单、覆盖与保护规则复核通过；发布前再次检查最新来源，60 条均未撤回。当前来源另有 10 条待下期审查、370 条撤回均不影响这 60 条或本地静态 REJECT。
+- 固定来源：`7674bff9407c6e8fbb99ec6328fc3c69bda88bdc`；原 DIRECT、Rewrite、MITM、Cleaner 和 iOS 捷径保持不变；回滚至 `20261216`。
+
 ## AdBlock_lok.20261216 — 2026-12-16
 
 - 2026-12-16 稳定版发布：新增 50 条 EasyList China 无条件域名 REJECT，自动静态检查通过；未进行 iOS 真机回归。见 `docs/reviews/2026-12-16.json` 与 `CHANGELOG.md`。
