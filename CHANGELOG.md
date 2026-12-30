@@ -1,5 +1,15 @@
 # Changelog
 
+## AdBlock_lok.20261230 — 2026-12-30
+
+- 2026-12-30 稳定版发布：新增 79 条 EasyList China 无条件域名 REJECT，自动静态检查通过；未进行 iOS 真机回归。见 `docs/reviews/2026-12-30.json` 与 `CHANGELOG.md`。
+- Source commit: b65c9fd16830dabe6194fae3ea8ab82c296483d2; rollback: 20261224.
+
+- 发布前重新核对最新 EasyList China：79 条全部保留；另有 1 条新增（03stxs0k92.com）留待下一期，未纳入本次已经授权的清单。
+- 独立对比 AWAvenue 的前后固定源，发现 4 条撤回：ads.google.cn、adsense.google.cn、biz.weibo.com、gemini.yahoo.com；均无本地 REJECT 或新候选重叠，动态 RULE-SET 自行跟进。自动发布 dry-run 正确停在人工核验门槛；本次完成人工复核后只发布固定 79 条，无需扩大拦截范围。
+- 本地单元测试 8 项通过，未进行 iOS 真机测试。
+
+
 ## AdBlock_lok.20261224 — 2026-12-24
 
 - 2026-12-24 稳定版发布：复核 12 月 23 日候选，新增 60 条 EasyList China 无条件域名 REJECT，静态检查通过；未进行 iOS 真机回归。见 `docs/reviews/2026-12-24.json` 与 `CHANGELOG.md`。
